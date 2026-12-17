@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class StarterKitTest extends TestCase
@@ -13,9 +14,12 @@ class StarterKitTest extends TestCase
 
     public function test_landing_page_loads(): void
     {
+        Http::fake([
+            'api.open-meteo.com/*' => Http::response(['current' => ['temperature_2m' => 31.2]], 200),
+        ]);
         $this->seed(DatabaseSeeder::class);
 
-        $this->get('/')->assertOk()->assertSee('Merch Kampus');
+        $this->get('/')->assertOk()->assertSee('Merch Kampus')->assertSee('31.2');
     }
 
     public function test_catalog_filters_by_category(): void

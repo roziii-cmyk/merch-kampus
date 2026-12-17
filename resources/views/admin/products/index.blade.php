@@ -22,10 +22,10 @@
                 <button class="btn btn-outline-brand">Terapkan</button>
             </form>
 
-            {{-- KELAS: tombol ini akan mengarah ke route admin.products.create --}}
-            <button class="btn btn-brand" type="button" disabled title="Dibuat pada praktikum CRUD">
+            <a href="{{ route('admin.products.create') }}" class="btn btn-brand">
                 <i class="bi bi-plus-lg me-1"></i>Tambah produk
-            </button>
+            </a>
+
         </div>
 
         <div class="table-responsive">
@@ -59,9 +59,15 @@
                             <td><span class="me-2">{{ $product->stock }}</span><x-stock-badge :stock="$product->stock" /></td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('shop.show', $product->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Lihat di situs"><i class="bi bi-eye"></i></a>
-                                {{-- KELAS: Ubah dan Hapus dibuat pada praktikum CRUD --}}
-                                <button class="btn btn-sm btn-outline-secondary" type="button" disabled title="Dibuat pada praktikum CRUD"><i class="bi bi-pencil"></i></button>
-                                <button class="btn btn-sm btn-outline-danger" type="button" disabled title="Dibuat pada praktikum CRUD"><i class="bi bi-trash"></i></button>
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-secondary" title="Ubah"><i class="bi bi-pencil"></i></a>
+                                @if (auth()->user()->is_admin)
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Hapus"
+                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                        data-action="{{ route('admin.products.destroy', $product) }}"
+                                        data-name="{{ $product->name }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -82,3 +88,33 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+{{-- Modal konfirmasi hapus: satu modal dipakai untuk semua baris --}}
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" action="" class="modal-content">
+            @csrf
+            @method('DELETE')
+            <div class="modal-header">
+                <h2 class="modal-title h5">Hapus produk?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                Produk <strong data-name></strong> akan dihapus permanen.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-danger">Ya, hapus</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.getElementById('deleteModal').addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        this.querySelector('form').action = button.dataset.action;
+        this.querySelector('[data-name]').textContent = button.dataset.name;
+    });
+</script>
+@endpush

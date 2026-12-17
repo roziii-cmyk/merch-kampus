@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "souvenirparmad-api",
+    "description": "Collection pengujian REST API produk dan API pihak ketiga untuk Praktikum API Pemrograman Web (Universitas Paramadina).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "product_id",
+      "value": "13"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET Daftar Produk (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products"
+      }
+    },
+    {
+      "name": "2. GET Detail Produk (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products/1"
+      }
+    },
+    {
+      "name": "3. GET Produk Tidak Ditemukan (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products/9999"
+      }
+    },
+    {
+      "name": "4. POST Tambah Produk - Body A (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const json = pm.response.json();",
+              "    if (json.data && json.data.id) {",
+              "        pm.collectionVariables.set('product_id', String(json.data.id));",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tumbler Paramadina\",\n  \"price\": 95000,\n  \"stock\": 25,\n  \"description\": \"Tumbler 500 ml\"\n}"
+        },
+        "url": "{{base_url}}/api/products"
+      }
+    },
+    {
+      "name": "5. POST Validasi Gagal - Body B (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"price\": \"abc\"\n}"
+        },
+        "url": "{{base_url}}/api/products"
+      }
+    },
+    {
+      "name": "6. PUT Ubah Harga Produk - Body C (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 90000\n}"
+        },
+        "url": "{{base_url}}/api/products/1"
+      }
+    },
+    {
+      "name": "7. DELETE Hapus Produk (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products/{{product_id}}"
+      }
+    },
+    {
+      "name": "8. GET Cari Produk ?search=kaos (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products?search=kaos"
+      }
+    },
+    {
+      "name": "9. GET Cari Produk Tidak Ada ?search=tidakada (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/products?search=tidakada"
+      }
+    }
+  ]
+}

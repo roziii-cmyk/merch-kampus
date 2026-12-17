@@ -17,6 +17,7 @@
             <ul class="navbar-nav me-auto ms-lg-4">
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('shop.*') ? 'active' : '' }}" href="{{ route('shop.index') }}">Produk</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('pesan.*') ? 'active' : '' }}" href="{{ route('pesan.create') }}">Pesan</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('styleguide') ? 'active' : '' }}" href="{{ route('styleguide') }}">Panduan Desain</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2">
